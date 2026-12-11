@@ -11,8 +11,8 @@ packages:
     brews:
     - 'git'
     - 'newsboat'
-    - 'ghostty'
     casks:
+    - 'ghostty'
     - 'emacs'
     - 'font-zed-mono-nerd-font'
     - 'bitwarden'
