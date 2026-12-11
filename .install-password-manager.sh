@@ -7,7 +7,8 @@ case "$(uname -s)" in
 Darwin)
     # commands to install password-manager-binary on Darwin
     curl -L -o /tmp/bitwarden-cli.zip 'https://vault.bitwarden.com/download/?app=cli&platform=macos'
-    unzip -j /tmp/bitwarden-cli.zip -d /usr/local/bin/
+    sudo unzip -j /tmp/bitwarden-cli.zip -d /usr/local/bin/
+    sudo chmod +x /usr/local/bin/bw 
     ;;
 Linux)
     # commands to install password-manager-binary on Linux
