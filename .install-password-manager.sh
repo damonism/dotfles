@@ -5,11 +5,16 @@ type bw >/dev/null 2>&1 && exit
 
 case "$(uname -s)" in
 Darwin)
-    # commands to install password-manager-binary on Darwin
-    curl -L -o /tmp/bitwarden-cli.zip 'https://vault.bitwarden.com/download/?app=cli&platform=macos'
+    case "$(uname -s)" in
+    arm64)
+        curl -L -o /tmp/bitwarden-cli.zip 'https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-macos-arm64-2026.11.2.zip'
+        ;;
+    *)
+        curl -L -o /tmp/bitwarden-cli.zip 'https://vault.bitwarden.com/download/?app=cli&platform=macos'
+        ;;
+    esac
     sudo unzip -j /tmp/bitwarden-cli.zip -d /usr/local/bin/
     sudo chmod +x /usr/local/bin/bw 
-    ;;
 Linux)
     # commands to install password-manager-binary on Linux
     wget -O /tmp/bitwarden-cli.zip 'https://vault.bitwarden.com/download/?app=cli&platform=linux'
