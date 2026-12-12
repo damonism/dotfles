@@ -1,5 +1,9 @@
 #/bin/sh
 # See https://www.chezmoi.io/user-guide/advanced/install-your-password-manager-on-init/
+set -e
+
+BITWARDEN_EMAIL="$1"
+
 # exit immediately if password-manager-binary is already in $PATH
 type bw >/dev/null 2>&1 && exit
 
@@ -27,3 +31,10 @@ Linux)
     exit 1
     ;;
 esac
+
+# Exit early if already logged in or unlocked
+if bw login --check >/dev/null 2>&1; then
+    exit 0
+fi
+
+export BW_SESSION=$(bw login $BITWARDEN_EMAIL --raw)
