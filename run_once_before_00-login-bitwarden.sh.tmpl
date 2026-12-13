@@ -11,4 +11,4 @@ if bw login --check >/dev/null 2>&1; then
 fi
 
 echo "Logging in to Bitwarden as {{ .bwlogin }}..."
-bw login {{ .bwlogin | quote }}
+bw login {{ .bwlogin | quote }} </dev/tty
