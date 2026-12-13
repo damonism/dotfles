@@ -108,7 +108,7 @@ init_chezmoi() {
     print_step "Initializing chezmoi with your dotfiles..."
     
     if [ ! -d "$HOME/.local/share/chezmoi" ]; then
-        chezmoi -- init --apply git@github.com:damonism/dotfles.git
+        chezmoi init --apply git@github.com:damonism/dotfles.git
         chezmoi apply
     else
         print_warning "chezmoi already initialized, updating..."
