@@ -1,4 +1,4 @@
-#/bin/sh
+#!/bin/sh
 # See https://www.chezmoi.io/user-guide/advanced/install-your-password-manager-on-init/
 set -e
 
