@@ -9,4 +9,4 @@ echo -e "${B}$(basename $0)${N}: ${Y}Installing Vim modules via vim-plug.${N}"
 
 # Install Vim Vundle plugins when .vimrc is modified
 # .vimrc hash: {{ include "dot_vim/vimrc" | sha256sum }}
-vim -es -u $HOME/.vim/vimrc -i NONE -c "PlugInstall" -c "qa"
+vim -N -u "$HOME/.vim/vimrc" -i NONE +'PlugInstall --sync' +qa
