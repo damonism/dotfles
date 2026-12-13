@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+if ! command -v bw >/dev/null 2>&1; then
+    echo "Bitwarden CLI (bw) not found. Skipping login."
+    exit 0
+fi
+
+if bw login --check >/dev/null 2>&1; then
+    exit 0
+fi
+
+echo "Logging in to Bitwarden as {{ .bitwarden_email }}..."
+bw login {{ .bitwarden_email | quote }}
