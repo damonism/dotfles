@@ -16,6 +16,7 @@ packages:
     - 'emacs'
     - 'font-zed-mono-nerd-font'
     - 'bitwarden'
+    - 'scroll-reverser'
   linux:
     snaps:
       - 'firefox'
